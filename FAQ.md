@@ -6,9 +6,33 @@ Yes. Apple's registration needs validation data that only a real Mac produces, a
 
 macOS 13 to 15. An Intel Mac mini on macOS 15 is the tested setup. Apple Silicon is expected to work but is not verified. macOS 26 is untested, and macOS 27 is known not to work for anisette.
 
-## Why are there no binary downloads or Docker images?
+## Why is there no bridge download or Docker image?
 
-Licensing. The bridge is MPL-2.0, the relay client is AGPL-3.0 and rustpush is under the Server Side Public License. A binary links all three, and the SSPL's conditions for distribution cannot be met by that combination. Building it yourself for your own account is fine. See [NOTICE.md](https://github.com/312-dev/macoun-matrix/blob/main/NOTICE.md).
+Licensing. The bridge is MPL-2.0, the relay client is AGPL-3.0 and rustpush is under the Server Side Public License. A bridge binary links all three, and the SSPL's conditions for distribution cannot be met by that combination. Building it yourself for your own account is fine. See [NOTICE.md](https://github.com/312-dev/macoun-matrix/blob/main/NOTICE.md).
+
+The two Mac tools, `nac-relay` and `extract-key`, contain no rustpush code, so each [release](https://github.com/312-dev/macoun-matrix/releases) has universal macOS binaries of them (`macoun-mac-tools-<tag>.tar.gz`). Only the Linux bridge has to be built.
+
+## Is there a permissively licensed alternative to rustpush?
+
+Not one that can send messages yet. pypush, which rustpush descends from, is also SSPL. [open-madrid](https://github.com/fenleon/open-madrid) is a clean-room Apache-2.0 implementation in Kotlin; as of late 2026 it registers with Apple but does not yet send or receive messages.
+
+## Why not let the Mac do the messaging, like BlueBubbles?
+
+Then the Mac carries every message: when it sleeps or reboots, nothing is sent or received, and full features (tapbacks, edits, unsend) need SIP disabled for a private API. Here the Mac only supplies registration data and anisette a few times a day, and the always-on Linux host does the messaging, so a Mac reboot does not interrupt chats.
+
+## The build fails
+
+The common causes, by what the build prints:
+
+| You see | Cause | Fix |
+|---|---|---|
+| `error: /rustpush is at ..., pin is ...` | rustpush is on the wrong commit | `git -C rustpush checkout "$(cat macoun-matrix/third_party/rustpush-upstream.sha)"` |
+| `Permission denied (publickey)` during `submodule update` | A submodule URL uses SSH | Run the submodule step with `-c url.https://github.com/.insteadOf=git@github.com:` as in [[Setup]] |
+| `error: patch '...' did not apply` | Local changes in the rustpush checkout | `git -C rustpush status`; reset it to the pinned commit |
+| The build stops with `Killed` or exit code 137 | Out of memory in the Rust compile | Give Docker at least 6 GB (`--memory 6g`) and the host 10 GB of free disk |
+| `olm/olm.h: No such file or directory` or `libheif/heif.h` | Building outside the build image | Use the Docker image, or install `libolm-dev` and `libheif-dev` |
+
+A first build takes a while, mostly the Rust library: about 12 minutes on GitHub's standard Linux runners.
 
 ## Can I run it for friends or as a service?
 

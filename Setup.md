@@ -11,7 +11,9 @@ Placeholders: `<relay-dir>` is where the relay lives on the Mac, `<mac-ip>` is t
 
 The exact `pmset` and `defaults` commands are in [setup.md, step 1](https://github.com/312-dev/macoun-matrix/blob/main/docs/setup.md#1-prepare-the-mac).
 
-## 2. Build and start the relay
+## 2. Install and start the relay
+
+Each [release](https://github.com/312-dev/macoun-matrix/releases) has `macoun-mac-tools-<tag>.tar.gz` with universal `nac-relay` and `extract-key` binaries (macOS 13 and later). Download it with `curl`, not a browser, so Gatekeeper does not quarantine it, and copy `nac-relay` to `<relay-dir>/bin/`. The exact commands are in [setup.md, step 2](https://github.com/312-dev/macoun-matrix/blob/main/docs/setup.md#2-build-and-run-the-relay-on-the-mac). To build from source instead:
 
 ```bash
 git clone https://github.com/312-dev/macoun-matrix.git
@@ -40,6 +42,9 @@ pbcopy < "$D/token"   # paste it into your secret store; do not print it
 On the same Mac:
 
 ```bash
+# With the release archive:
+HOME=<relay-dir>/state <relay-dir>/macoun-mac-tools-<tag>/extract-key
+# Or from source:
 cd macoun-matrix/tools/extract-key
 ./build.sh
 HOME=<relay-dir>/state ./extract-key
@@ -63,7 +68,7 @@ docker run --rm --memory 6g \
 
 The binary is `macoun-matrix/macoun-matrix`. A first build takes a while (the Rust library is large) and needs about 6 GB of memory and 10 GB of disk. At run time the host needs `libolm`, `libunwind` and `zlib`; `libheif` and `ffmpeg` are optional.
 
-There are no binary downloads. See the [[FAQ]] for why.
+The bridge has no binary downloads. See the [[FAQ]] for why.
 
 ## 5. Configure and register
 
