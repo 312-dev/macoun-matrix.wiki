@@ -26,6 +26,10 @@ iMessage has no separate "create group" step. The other people see the group whe
 
 If a change cannot be made, the bridge puts the room back the way the group is (withdraws the invite, or brings the removed ghost back) and says why.
 
+## Unnamed groups
+
+A group nobody has named gets a room name built from its members, such as "Sam Rivera, Alex Chen", and it follows later roster and contact changes. That name exists only on your homeserver; the other people never see it. Once a participant names the group, or you rename the room, that name is used instead and the built one is not brought back.
+
 ## Power levels
 
 Only iMessage contacts can be in a bridged group. In these rooms you have power level 1, one step above the ghosts, which lets you invite and remove them and nothing else. Matrix cannot limit an invite to ghosts, so if anyone else is invited the bridge withdraws the invite at once and posts a notice.
