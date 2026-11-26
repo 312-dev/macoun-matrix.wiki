@@ -38,6 +38,10 @@ Messages keep flowing. Token refreshes and re-registration wait and retry, and t
 
 Yes, through Text Message Forwarding from an iPhone on the same Apple ID, like on a real Mac. Carrier groups can be used but not managed from Matrix.
 
+## Are message effects bridged?
+
+Yes, bubble effects (Slam, Loud, Gentle, Invisible Ink) and screen effects, both ways, through the `com.beeper.imessage.effect` content key on a text message. Ids and limits: [docs/effects.md](https://github.com/312-dev/macoun-matrix/blob/main/docs/effects.md).
+
 ## Is end-to-bridge encryption supported?
 
 Yes, it is the standard bridgev2 option (`encryption.allow`).

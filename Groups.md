@@ -32,6 +32,12 @@ Only iMessage contacts can be in a bridged group. In these rooms you have power 
 
 In direct chats, carrier groups and older groups whose internal id is a list of participants, invite and remove stay locked. Those older groups can still be renamed and given a photo.
 
+## Who is in the room
+
+Room members follow Apple's roster. Every live message in an iMessage group carries the sender's list of members, and the bridge joins any listed member who is missing from the room, so a member who never writes still shows up. Members leave the room only when Apple reports a participant change.
+
+A group started on another network (an RCS or MMS group from Google Messages, say) is a different conversation from the iMessage group with the same people. An iPhone may answer in the iMessage one, so the same people can appear in two rooms, one per network. Neither bridge can merge them.
+
 ## Failed name or photo changes
 
 If a rename or photo change is refused (for example in a carrier group), the room keeps the new name or avatar until the next sync. Set `bridge.revert_failed_state_changes: true` in `config.yaml` to have the bridge put the old one back at once.
