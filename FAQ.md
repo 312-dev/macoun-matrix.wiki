@@ -64,7 +64,7 @@ Yes, through Text Message Forwarding from an iPhone on the same Apple ID, like o
 
 ## Are message effects bridged?
 
-Yes, bubble effects (Slam, Loud, Gentle, Invisible Ink) and screen effects, both ways, through the `com.beeper.imessage.effect` content key on a text message. Ids and limits: [docs/effects.md](https://github.com/312-dev/macoun-matrix/blob/main/docs/effects.md).
+Yes, bubble effects (Slam, Loud, Gentle, Invisible Ink) and screen effects, both ways, through the `com.beeper.imessage.effect` content key on a text message or an attachment (not on SMS). Ids and limits: [docs/effects.md](https://github.com/312-dev/macoun-matrix/blob/main/docs/effects.md).
 
 ## Is end-to-bridge encryption supported?
 
